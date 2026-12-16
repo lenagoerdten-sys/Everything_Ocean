@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=6.5.0-smooth-sailing">
+  <link rel="stylesheet" href="./styles.css?v=6.7.0-direct-dashboard">
   <title>Everything Ocean — your life, your way</title>
 </head>
 <body>
@@ -19,13 +19,13 @@
       <div class="nav-label">YOUR SPACE</div>
       <nav id="main-nav" aria-label="Everything sections">
         <a href="#home" data-route="home"><span class="nav-icon">⌂</span> Today</a>
-        <a href="#plan" data-route="plan"><span class="nav-icon">✓</span> Plan</a>
+        <a href="#dashboard" data-route="dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a href="#todo" data-route="todo"><span class="nav-icon">✓</span> To Do</a>
         <a href="#capture" data-route="capture"><span class="nav-icon">✎</span> Brain Dump</a>
-        <a href="#you" data-route="you"><span class="nav-icon">♡</span> You</a>
-        <a href="#foodhub" data-route="foodhub"><span class="nav-icon">◉</span> Food & home</a>
-        <a href="#more" data-route="more"><span class="nav-icon">☷</span> More</a>
-        <details class="ocean-nav-details"><summary>Open a specific tool</summary>
-          <a href="#capture" data-route="capture">Brain Dump</a><a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#mood" data-route="mood">Check-in & journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
+        <a href="#notes" data-route="notes"><span class="nav-icon">▤</span> Notes</a>
+        <a href="#shopping" data-route="shopping"><span class="nav-icon">☷</span> Shopping</a>
+        <details class="ocean-nav-details"><summary>Other tools</summary>
+          <a href="#mood">Check-in & journal</a><a href="#calm">Calm Waters</a><a href="#activities">Hobbies & activities</a><a href="#fitness">Fitness & spinning</a><a href="#study">Study Hub</a><a href="#focus">Focus timer</a><a href="#foodhub">Food & home</a><a href="#meals">Recipes</a><a href="#budget">Budget</a><a href="#thailand">Thailand goal</a><a href="#settings">Settings & backups</a>
         </details>
       </nav>
       <div class="sidebar-bottom"><a href="#settings" data-route="settings"><span class="nav-icon">⚙</span> Data & settings</a><p>Private data stays on this device until you export it.</p></div>
@@ -35,12 +35,13 @@
       <main id="app" tabindex="-1" aria-live="polite"><div class="loading">Opening your space…</div></main>
       <footer class="page-footer">Made for your phone & laptop · Everything runs in your browser</footer>
     </div>
-    <nav class="bottom-nav ocean-five-nav" aria-label="Mobile navigation">
-      <a href="#home" data-route="home" aria-label="Today home"><b aria-hidden="true">⌂</b><span>Today</span></a>
-      <a href="#plan" data-route="plan"><b aria-hidden="true">✓</b><span>Plan</span></a>
+    <nav class="bottom-nav ocean-six-nav" aria-label="Mobile navigation">
+      <a href="#home" data-route="home" aria-label="Today"><b aria-hidden="true">⌂</b><span>Today</span></a>
+      <a href="#dashboard" data-route="dashboard"><b aria-hidden="true">▦</b><span>Dashboard</span></a>
+      <a href="#todo" data-route="todo"><b aria-hidden="true">✓</b><span>To Do</span></a>
       <a href="#capture" data-route="capture" class="ocean-capture-tab"><b aria-hidden="true">＋</b><span>Brain Dump</span></a>
-      <a href="#you" data-route="you"><b aria-hidden="true">♡</b><span>You</span></a>
-      <a href="#more" data-route="more"><b aria-hidden="true">☷</b><span>More</span></a>
+      <a href="#notes" data-route="notes"><b aria-hidden="true">▤</b><span>Notes</span></a>
+      <a href="#shopping" data-route="shopping"><b aria-hidden="true">☷</b><span>Shopping</span></a>
     </nav>
   </div>
   
@@ -63,6 +64,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input id="json-import" type="file" hidden>
-  <script src="./app.js?v=6.5.0-smooth-sailing" defer></script>
+  <script src="./app.js?v=6.7.0-direct-dashboard" defer></script>
 </body>
 </html>
