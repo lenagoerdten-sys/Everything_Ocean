@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=6.0.0-private">
+  <link rel="stylesheet" href="./styles.css?v=6.1.0-voice">
   <title>Everything Ocean — your life, your way</title>
 </head>
 <body>
@@ -52,8 +52,23 @@
     <button type="button" data-wellbeing-action="suggest">✨ &nbsp; Activity suggestion</button><button type="button" data-fitness-action="log-spinning">🚲 &nbsp; Log spinning</button><button type="button" data-fitness-action="start">🏋 &nbsp; Start workout</button><button type="button" data-action="new-log">◴ &nbsp; Food log</button><button type="button" data-action="new-note">✎ &nbsp; New note</button><button type="button" data-action="new-extra">▤ &nbsp; Other shopping item</button><button type="button" data-action="new-pantry">▣ &nbsp; Pantry</button><button type="button" data-action="water-250">＋ &nbsp; Add 250 ml water</button>
     </details></div><button id="quick-add-button" type="button" class="quick-add-button" aria-label="Quick Add" aria-expanded="false" aria-controls="quick-add-menu" data-action="toggle-quick-add">＋ <span>Quick add</span></button></div>
   <dialog id="edit-dialog"><form id="edit-form" method="dialog"><div id="dialog-content"></div></form></dialog>
+  <dialog id="ocean-speech-dialog" aria-labelledby="ocean-speech-dialog-heading" aria-describedby="ocean-speech-dialog-description">
+    <div class="ocean-speech-modal">
+      <h2 id="ocean-speech-dialog-heading">Voice dictation</h2>
+      <p id="ocean-speech-dialog-context" class="tiny">Capture your words.</p>
+      <p id="ocean-speech-dialog-description"><strong>Browser speech can process your voice online.</strong> This is how your original app recognized speech. It may send microphone audio to your browser's speech provider. Everything itself does not upload your saved journal, tasks or backups, and it does not store recordings.</p>
+      <div class="ocean-speech-choice">
+        <button type="button" class="btn" id="ocean-start-browser">🎙 Use browser speech (may use internet)</button>
+        <div class="ocean-speech-local"><button type="button" class="btn secondary" id="ocean-start-local">Check on-device option</button><button type="button" class="btn light" id="ocean-install-local" hidden>Download offline language pack</button></div>
+        <p class="tiny" role="status" aria-live="polite" id="ocean-local-status"></p>
+        <form method="dialog"><button class="btn light" type="submit">Cancel — keep typing</button></form>
+      </div>
+      <p class="tiny">You choose each time you speak. No transcription is saved until you save the task or thought.</p>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input id="json-import" type="file" hidden>
-  <script src="./app.js?v=6.0.0-private" defer></script>
+  <script src="./app.js?v=6.1.0-voice" defer></script>
 </body>
 </html>
