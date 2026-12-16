@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#063c52">
-  <meta name="description" content="Everything: your personal planner, lists, food and life in one private-by-default app.">
+  <meta name="description" content="Everything Ocean: a calming local-first daily planner for focus, low-energy days and personal wellbeing.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=6.1.0-voice">
+  <link rel="stylesheet" href="./styles.css?v=6.2.0-calm">
   <title>Everything Ocean — your life, your way</title>
 </head>
 <body>
@@ -24,13 +24,13 @@
         <a href="#foodhub" data-route="foodhub"><span class="nav-icon">◉</span> Food & home</a>
         <a href="#more" data-route="more"><span class="nav-icon">☷</span> More</a>
         <details class="ocean-nav-details"><summary>Open a specific tool</summary>
-          <a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#journal" data-route="journal">Daily journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
+          <a href="#capture" data-route="capture">Capture</a><a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#journal" data-route="journal">Daily journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
         </details>
       </nav>
       <div class="sidebar-bottom"><a href="#settings" data-route="settings"><span class="nav-icon">⚙</span> Data & settings</a><p>Private data stays on this device until you export it.</p></div>
     </aside>
     <div class="main-wrap">
-      <header class="topbar"><a class="mobile-brand" href="#home"><span class="brand-mark small brand-mark-logo"><img src="./icon-192.png" alt=""></span><b>everything</b></a><div class="topbar-right"><a href="#search" class="pill-button top-search" aria-label="Search Everything">⌕ Search</a><span class="privacy-dot"></span><span class="desktop-only">Private on this device</span><button type="button" class="pill-button" id="backup-shortcut" aria-label="Export full Everything backup" title="Full backup — includes accounts, notes, tasks, meals and all other sections">Export backup</button></div></header>
+      <header class="topbar"><a class="mobile-brand" href="#home"><span class="brand-mark small brand-mark-logo"><img src="./icon-192.png" alt=""></span><b>everything</b></a><div class="topbar-right"><a href="#search" class="pill-button top-search" aria-label="Search Everything">⌕ Search</a><span class="privacy-dot"></span><span class="desktop-only">Private on this device</span><button type="button" class="pill-button" id="backup-shortcut" aria-label="Export plain unencrypted Full Backup" title="Exports all app records as unencrypted JSON. For a password-protected backup use Data & settings.">Export backup</button></div></header>
       <main id="app" tabindex="-1" aria-live="polite"><div class="loading">Opening your space…</div></main>
       <footer class="page-footer">Made for your phone & laptop · Everything runs in your browser</footer>
     </div>
@@ -43,8 +43,8 @@
     </nav>
   </div>
   <div id="quick-add-wrap" class="quick-add-wrap"><div id="quick-add-menu" class="quick-add-menu" role="group" aria-label="Quick add actions" hidden>
-    <button type="button" data-action="nav-todo">✓ &nbsp; Add a task or dictate</button>
-    <button type="button" data-ocean-action="quick-inbox">✧ &nbsp; Brain dump</button>
+    <button type="button" data-ocean-action="quick-inbox">✧ &nbsp; Capture anything · type or speak</button>
+    <button type="button" data-action="nav-todo">✓ &nbsp; Open To Do</button>
     <button type="button" data-action="nav-journal">📖 &nbsp; Daily journal</button>
     <button type="button" data-wellbeing-action="checkin">☀ &nbsp; Mood check-in</button>
     <button type="button" data-action="quick-shopping-food">▤ &nbsp; Groceries</button>
@@ -69,6 +69,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input id="json-import" type="file" hidden>
-  <script src="./app.js?v=6.1.0-voice" defer></script>
+  <script src="./app.js?v=6.2.0-calm" defer></script>
 </body>
 </html>
