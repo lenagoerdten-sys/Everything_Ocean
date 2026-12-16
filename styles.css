@@ -1078,3 +1078,66 @@ body.ocean-theme { --teal:#087d90; --ink:#15394b; --muted:#557987; --line:#d2e9e
 /* v6.8: water tracker leads the dashboard; no duplicate shortcut tiles. */
 .ocean-dashboard-header + .compact-water-card{margin:0 0 16px}
 @media(max-width:650px){.ocean-dashboard-header + .compact-water-card{margin-bottom:12px}}
+
+/* v6.9: A daily-priorities Dashboard, with deeper trends on their own page. */
+.ocean-dashboard-priorities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.ocean-dashboard-priority{display:flex;flex-direction:column;gap:8px;min-width:0;padding:17px 19px;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.ocean-dashboard-priority:hover,.ocean-dashboard-priority:focus-visible{border-color:#8dbdbd;background:#f7fcfa}
+.ocean-priority-caption{font-size:13px;font-weight:700;color:#416673}
+.ocean-priority-value{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;color:#124e65;line-height:1.18;overflow-wrap:anywhere}
+.ocean-priority-money{font-size:clamp(18px,2.6vw,28px)}
+.ocean-priority-foot{font-size:11px;color:#627e84;line-height:1.4;margin-top:auto}
+.ocean-dashboard-macros{margin:0 0 22px;padding:19px 20px}
+.ocean-dashboard-macros .flex-between{align-items:flex-start;gap:12px}
+.ocean-dashboard-macros h2{margin:0 0 3px;font-size:18px}
+.ocean-dashboard-macros .tiny{margin:0}
+.ocean-dashboard-calories{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0 12px;flex-wrap:wrap}
+.ocean-dashboard-calories>span>strong{font-size:29px;color:#145d72;letter-spacing:-.03em}
+.ocean-dashboard-calories small{font-size:11px;color:#71858a}
+.ocean-subtle-link{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#166b79;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px 2px}
+.ocean-dashboard-macro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 19px}
+.ocean-dashboard-macro{min-width:0;display:grid;gap:6px}
+.ocean-dashboard-macro-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.ocean-dashboard-macro-label strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
+.ocean-dashboard-macro-label small{color:#829094;font-size:10px;font-weight:500}
+.ocean-dashboard-macro .progress-track{height:8px;background:#e8f0ee;border-radius:99px;overflow:hidden}
+.ocean-dashboard-macro-fill{display:block;height:100%;border-radius:99px;background:#2c8e98}
+.ocean-dashboard-tool-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.ocean-dashboard-tool-heading h2{margin:0;font-size:19px}.ocean-dashboard-tool-heading .tiny{margin:4px 0 0}
+.ocean-stats-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.ocean-stats-toolbar p{margin:0}
+.ocean-stat-period{display:flex;gap:3px;padding:3px;background:#edf5f4;border-radius:12px}
+.ocean-stat-period button{border:0;border-radius:9px;background:transparent;color:#315f6c;padding:9px 14px;font-size:12px;font-weight:700}
+.ocean-stat-period button.selected{background:white;box-shadow:0 1px 4px #0d455018}
+.ocean-stats-jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ocean-stats-jump button{cursor:pointer;background:#eef7f5;border:1px solid #d4e6e4;color:#1c6270;padding:9px 11px;border-radius:10px;font-size:12px;font-weight:700;font-family:inherit}
+.ocean-stats-panel{padding:21px;margin:0 0 17px;scroll-margin-top:22px}
+.ocean-stats-panel .flex-between{align-items:flex-start;gap:12px}
+.ocean-stats-panel h2{font-size:19px;margin:0 0 6px}
+.ocean-stats-panel .tiny{margin:0 0 8px;line-height:1.5}
+.ocean-stat-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.ocean-stat-metric{background:#f5faf9;border:1px solid #e1efec;border-radius:11px;padding:13px;min-width:0;display:grid;gap:5px}
+.ocean-stat-metric small{color:#5a7982;font-size:11px;font-weight:650}
+.ocean-stat-metric strong{font-size:clamp(16px,2.3vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#174f63;line-height:1.16}
+.ocean-stat-metric span{font-size:10px;color:#68818a}
+.ocean-stat-chart{margin:16px 0 4px;padding:15px 11px 11px;background:#f9fcfb;border:1px solid #e8f1ef;border-radius:12px}
+.ocean-stat-chart h3{font-size:13px;margin:0 0 13px;color:#325e69}
+.ocean-stat-bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:4px;height:125px}
+.ocean-stat-column{display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0;height:100%}
+.ocean-stat-bar-slot{position:relative;width:100%;flex:1;display:flex;align-items:end;justify-content:center;background:#edf6f4;border-radius:5px 5px 2px 2px;overflow:hidden}
+.ocean-stat-bar{width:100%;max-width:35px;border-radius:5px 5px 0 0;background:#298b98}
+.ocean-stat-unlogged{height:100%;width:100%;background:repeating-linear-gradient(45deg,transparent,transparent 7px,#e5f0ee 7px,#e5f0ee 8px)}
+.ocean-stat-column small{font-size:9px;color:#6b8990;line-height:1;min-height:10px;white-space:nowrap}
+.ocean-stat-chart .tiny{font-size:10px;margin:8px 0 0}
+.ocean-stats-more{margin-top:15px;border-top:1px solid #e6efed;padding-top:11px}
+.ocean-stats-more summary{cursor:pointer;font-size:12px;color:#1b6f7b;font-weight:750;padding:5px 0}
+.ocean-stat-moods{display:grid;gap:9px;margin-top:16px}
+.ocean-stat-mood-row{display:grid;grid-template-columns:100px minmax(0,1fr) 22px;align-items:center;gap:10px;font-size:12px}
+.ocean-stat-mood-row .progress-track{height:9px;background:#eaf1f0;border-radius:100px;overflow:hidden}
+.ocean-stat-mood-row .progress-track span{display:block;background:#2d9094;height:100%;border-radius:100px}
+.ocean-stat-mood-row b{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.ocean-stat-empty{color:#67818b;font-size:12px;margin:14px 0 0}
+.ocean-stat-privacy{line-height:1.6;max-width:700px;margin:13px 0 25px}
+@media(max-width:820px){.ocean-stat-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.ocean-dashboard-priorities{gap:9px}.ocean-dashboard-priority{padding:13px 11px}.ocean-priority-caption{font-size:12px}.ocean-priority-value{font-size:25px}.ocean-priority-money{font-size:18px}.ocean-priority-foot{font-size:10px}.ocean-dashboard-macros{padding:14px}.ocean-dashboard-macro-grid{grid-template-columns:1fr;gap:11px}.ocean-dashboard-tool-heading{align-items:flex-start}.ocean-dashboard-tool-heading .btn{padding:8px 10px;font-size:11px}.ocean-stats-panel{padding:14px}.ocean-stat-metric{padding:11px 9px}.ocean-stat-metric strong{font-size:19px}.ocean-stat-mood-row{grid-template-columns:88px minmax(0,1fr) 20px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.ocean-dashboard-priority{transition:none}}

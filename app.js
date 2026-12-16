@@ -1,4 +1,4 @@
-/* Everything Ocean v6.8: water-first Dashboard, no duplicate shortcut tiles or Ocean Buddies there. Local-first. */
+/* Everything Ocean v6.9: daily priorities Dashboard and private Statistics. Local-first. */
 (() => {
 'use strict';
 const STORE_KEY='everything-private-browser-v1';
@@ -7,7 +7,7 @@ const DIALOG=document.getElementById('edit-dialog');
 const DIALOG_CONTENT=document.getElementById('dialog-content');
 const EDIT_FORM=document.getElementById('edit-form');
 const IMPORT_INPUT=document.getElementById('json-import');
-const NAV=['dashboard','capture','home','todo','budget','events','meals','shopping','nutrition','logs','notes','pantry','planner','search','settings','more','focus','inbox','study','thailand','glance','calendar','divebreak','day','fitness','activities','calm','mood','journal','plan','you','foodhub'];
+const NAV=['dashboard','capture','home','todo','budget','events','meals','shopping','nutrition','logs','notes','pantry','planner','search','settings','more','focus','inbox','study','thailand','glance','calendar','divebreak','day','fitness','activities','calm','mood','journal','plan','you','foodhub','stats'];
 const BLANK=()=>({wellbeing:{checkins:[],activities:[],customActivities:[],calmSessions:[],journal:[],journalDraft:null,comfortTools:[],calmRatings:{},preferences:{energy:'medium',time:'30',place:'any'},lastActivityPrompt:''},fitness:{plan:[],sessions:[],draft:null,initialized:false},todo:[],budget:{currency:'CHF',balance:0,balanceDate:'',spendingReferenceDate:'',monthly:[],bills:[],accounts:[],spendingAccountId:''},events:[],recipes:[],extras:[],shoppingFoods:[],selectedMeals:[],nutrients:[],foodLogs:[],notes:[],water:{},targets:{calories:0,protein:0,carbs:0,fat:0,fiber:0,water:2000},foodFavorites:[],shoppingChecked:[],pantry:[],weeklyPlan:[],weeklyShopWeek:'',spendingLog:[],taskHistory:[],ocean:{theme:'ocean',gentle:true,inbox:[],modules:[],studyItems:[],studySessions:[],routines:[],focusTask:'',capacity:'low',thailand:{target:15000,saved:0,deadline:'2027-12-14',items:[]},calendarEvents:[],calendarSyncAt:'',calendarClientId:'',ui:{mode:'gentle',tinyIndex:0,tinyDoneDate:'',tinyDoneIndex:-1,showStats:false,showOverdue:false,showMoodInsights:false,showJournalInsights:false,reduceMotion:false,quietTheme:false,todayCards:['checkin','brain','links','calm','ideas','fitness','study','food','budget','numbers'],hiddenTodayCards:['brain','fitness','study','food','budget','numbers'],backupPreparedAt:'',backupPreparedKind:''}},archive:{}});
 let oceanCaptureDefaultTarget='inbox';
 const OCEAN_LAST_ROUTE_KEY='everything-ocean-last-route';
@@ -16,7 +16,7 @@ const oceanSessionFallback={};
 function oceanSessionRead(key){try{return sessionStorage.getItem(key)||oceanSessionFallback[key]||'';}catch{return oceanSessionFallback[key]||'';}}
 function oceanSessionWrite(key,value){oceanSessionFallback[key]=value||'';try{if(value)sessionStorage.setItem(key,value);else sessionStorage.removeItem(key);}catch{}}
 let importFeedback='';
-let data=load(); let route='home'; let pendingImport=''; let checkedShop=new Set(); let randomizedRecipes=[]; let filter={tasks:'due',taskSearch:'',events:'all',eventSearch:'',recipes:'',recipeCat:'all',recipeMin:'',recipeMax:'',nutrients:'',logMonth:'all',archiveSheet:'',archiveSearch:'',archivePage:0,notes:'',noteSort:'colour',taskSort:'due',searchTerm:'',trends:'7',showTrends:false,planWeek:''};
+let data=load(); let route='home'; let pendingImport=''; let checkedShop=new Set(); let randomizedRecipes=[]; let filter={tasks:'due',taskSearch:'',events:'all',eventSearch:'',recipes:'',recipeCat:'all',recipeMin:'',recipeMax:'',nutrients:'',logMonth:'all',archiveSheet:'',archiveSearch:'',archivePage:0,notes:'',noteSort:'colour',taskSort:'due',searchTerm:'',trends:'7',showTrends:false,planWeek:'',statDays:7};
 checkedShop=new Set(data.shoppingChecked||[]);
 let toastTimer;
 // Decrypted protected notes exist only in temporary memory while opened.
@@ -40,7 +40,7 @@ const n=(v)=>Number(v)||0;
 function oceanParentRoute(name){
  // Bottom-bar destinations never have a redundant "Back to" link.
  if(['home','dashboard','todo','capture','notes','shopping'].includes(name))return null;
- const dashboardPages=['focus','study','calendar','events','fitness','activities','calm','mood','divebreak','meals','planner','pantry','nutrition','logs','budget','thailand','settings','search','foodhub'];
+ const dashboardPages=['focus','study','calendar','events','fitness','activities','calm','mood','divebreak','meals','planner','pantry','nutrition','logs','budget','thailand','settings','search','foodhub','stats'];
  return dashboardPages.includes(name)?['dashboard','Dashboard']:null;
 }
 function navigate(name){
@@ -1327,7 +1327,14 @@ document.addEventListener('change',e=>{const checkbox=e.target.closest('[data-ad
 // v6.7: the detailed dashboard is the only hub for wellbeing and all secondary sections.
 // Today remains a small, optional daily landing page; no parallel You page is needed.
 function oceanDashboardView(){
- const hasRecords=!!(data.todo.length||data.notes.length||data.shoppingFoods.length||data.fitness.sessions.length||data.wellbeing.checkins.length||data.wellbeing.journal.length||data.budget.monthly.length||data.foodLogs.length||data.events.length);
+ const overdue=data.todo.filter(t=>!t.completed&&diffDays(t.due)!==null&&diffDays(t.due)<0).length;
+ const dueToday=data.todo.filter(t=>!t.completed&&diffDays(t.due)===0).length;
+ const allowance=budgetAllowance(),daily=dailyMacros();
+ const hasBudget=!!(data.budget.accounts.length||data.budget.balanceDate||data.budget.spendingReferenceDate||data.budget.monthly.length||data.budget.bills.length||data.spendingLog.length||n(data.budget.balance));
+ const foodRecorded=data.foodLogs.some(x=>x.date===today()&&(x.entries||[]).length);
+ const macros=[['Protein','protein','g'],['Carbs','carbs','g'],['Fat','fat','g'],['Fibre','fiber','g']];
+ const macroLine=(label,key,unit)=>{const target=dailyTarget(key),val=daily[key],pct=target?Math.min(100,Math.max(0,val/target*100)):0;
+  return `<div class="ocean-dashboard-macro"><div class="ocean-dashboard-macro-label"><span>${label}</span><strong>${fmtNumber(val,1)} ${unit}${target?` <small>/ ${fmtNumber(target)} ${unit}</small>`:''}</strong></div><div class="progress-track"><span class="ocean-dashboard-macro-fill" style="width:${pct}%"></span></div></div>`;};
  const groups=[
   ['Wellbeing & movement',[
     ['mood','📖','Check-in & journal'],['calm','🌊','Calm Waters'],['activities','✨','Hobbies & activities'],['fitness','🏋','Fitness & spinning']
@@ -1339,15 +1346,73 @@ function oceanDashboardView(){
     ['meals','◉','Recipes'],['planner','▦','Meal planner'],['pantry','▣','Pantry'],['logs','◴','Food log'],['nutrition','♡','Nutrition']
   ]],
   ['Money & more',[
-    ['budget','◈','Budget'],['thailand','☼','Thailand goal'],['divebreak','🐠','Dive Break'],['search','⌕','Search'],['settings','⚙','Settings & backups']
+    ['budget','◈','Budget'],['thailand','☼','Thailand goal'],['stats','▥','Statistics & trends'],['divebreak','🐠','Dive Break'],['search','⌕','Search'],['settings','⚙','Settings & backups']
   ]]
  ];
- return `<header class="ocean-dashboard-header"><div><p class="eyebrow">ALL YOUR TOOLS · ONE PLACE</p><h1 class="hero-title">Dashboard</h1><p class="tiny">Open what you need, or see your numbers below.</p></div><img src="./icon-192.png" alt="" width="58" height="58"></header>
+ return `<header class="ocean-dashboard-header"><div><p class="eyebrow">YOUR OVERVIEW · ${prettyDate(today())}</p><h1 class="hero-title">Dashboard</h1><p class="tiny">Your essentials, then all your tools.</p></div><img src="./icon-192.png" alt="" width="58" height="58"></header>
  ${compactWaterCard()}
- <div class="ocean-dashboard-groups">${groups.map(([label,links])=>`<section class="ocean-dashboard-group"><h2>${label}</h2><div class="ocean-dashboard-links">${links.map(([dest,icon,text])=>`<a href="#${dest}"><span aria-hidden="true">${icon}</span><span>${text}</span><b aria-hidden="true">›</b></a>`).join('')}</div></section>`).join('')}</div>
- <details class="ocean-dashboard-trackers" ${hasRecords?'open':''}><summary>Detailed stats & trackers <small>${hasRecords?'Your current information':'Open when you want the numbers'}</small></summary><div class="ocean-dashboard-trackers-body">${dashboard(false)}</div></details>`;
+ <div class="ocean-dashboard-priorities" aria-label="Tasks and daily budget">
+ <a class="card ocean-dashboard-priority" href="#todo"><span class="ocean-priority-caption">Tasks overdue</span><strong class="ocean-priority-value">${overdue}</strong><span class="ocean-priority-foot">${dueToday?`${dueToday} also due today`:'No tasks due today'} · Open To Do ›</span></a>
+ <a class="card ocean-dashboard-priority" href="#budget"><span class="ocean-priority-caption">Daily budget</span><strong class="ocean-priority-value ocean-priority-money">${hasBudget?fmtMoney(allowance.perDay):'Not set'}</strong><span class="ocean-priority-foot">${hasBudget?`After unpaid bills · until ${prettyDate(allowance.target)}`:'Add a balance in Budget'} ›</span></a>
+ </div>
+ <section class="card ocean-dashboard-macros" aria-label="Today's macros"><div class="flex-between"><div><h2>Today's macros</h2><p class="tiny">${foodRecorded?'From your recorded food':'No food logged today yet'}</p></div><a href="#logs" class="ocean-subtle-link">Food log ›</a></div>
+ <div class="ocean-dashboard-calories"><span><strong>${fmtNumber(daily.calories)}</strong> kcal${dailyTarget('calories')?` <small>/ ${fmtNumber(dailyTarget('calories'))} kcal target</small>`:''}</span><button class="ocean-subtle-link" type="button" data-action="edit-targets">Edit goals</button></div>
+ <div class="ocean-dashboard-macro-grid">${macros.map(([label,key,unit])=>macroLine(label,key,unit)).join('')}</div></section>
+ <div class="ocean-dashboard-tool-heading"><div><h2>Explore your tools</h2><p class="tiny">Everything else is here when you need it.</p></div><a href="#stats" class="btn small secondary">▥ Statistics</a></div>
+ <div class="ocean-dashboard-groups">${groups.map(([label,links])=>`<section class="ocean-dashboard-group"><h2>${label}</h2><div class="ocean-dashboard-links">${links.map(([dest,icon,text])=>`<a href="#${dest}"><span aria-hidden="true">${icon}</span><span>${text}</span><b aria-hidden="true">›</b></a>`).join('')}</div></section>`).join('')}</div>`;
 }
-function render(){let html='';switch(route){case'home':html=oceanTodayView();break;case'dashboard':html=oceanDashboardView();break;case'plan':html=oceanHubView('plan');break;case'you':html=oceanHubView('you');break;case'foodhub':html=oceanHubView('foodhub');break;case'day':html=dashboard();break;case'todo':html=todoView();break;case'budget':html=budgetView();break;case'events':html=eventsView();break;case'meals':html=mealsView();break;case'shopping':html=shoppingView();break;case'notes':html=notesView();break;case'pantry':html=pantryView();break;case'planner':html=plannerView();break;case'search':html=searchView();break;case'nutrition':html=nutritionView();break;case'logs':html=logsView();break;case'settings':html=settingsView();break;case'more':html=moreView();break;case'focus':html=oceanFocusView();break;case'inbox':case'capture':html=oceanInboxView();break;case'study':html=oceanStudyView();break;case'fitness':html=fitnessView();break;case'activities':html=wellbeingActivitiesView();break;case'calm':html=wellbeingCalmView();break;case'mood':html=wellbeingMoodView();break;case'journal':html=wellbeingJournalView();break;case'thailand':html=oceanThailandView();break;case'glance':html=oceanGlanceView();break;case'calendar':html=oceanCalendarView();break;case'divebreak':html=diveTriviaView();break;}const parent=oceanParentRoute(route);const back=parent?`<nav class="ocean-section-back" aria-label="Return to main area"><a href="#${parent[0]}">← Back to ${parent[1]}</a></nav>`:'';APP.innerHTML=back+html;document.title=(route==='home'?'Today':route==='capture'?'Brain Dump':route[0].toUpperCase()+route.slice(1))+' · Everything Ocean';}
+
+// All statistics are calculated from existing local records. Missing days are not
+// interpreted as zero intake, zero sleep, a low mood, or a missed obligation.
+function oceanStatsView(){
+ const count=filter.statDays===30?30:7;
+ const dates=Array.from({length:count},(_,i)=>shiftDate(today(),i-count+1));
+ const dateSet=new Set(dates),foodByDay=new Map(),waterByDay=new Map(),checkinByDay=new Map(),journalByDay=new Set();
+ for(const day of data.foodLogs){if(!dateSet.has(day.date))continue;const entries=Array.isArray(day.entries)?day.entries:[];if(!entries.length)continue;
+  const prev=foodByDay.get(day.date)||[];foodByDay.set(day.date,prev.concat(entries));}
+ for(const [date,ml] of Object.entries(data.water||{})){if(dateSet.has(date)&&Number.isFinite(Number(ml)))waterByDay.set(date,Math.max(0,Number(ml)));}
+ for(const item of data.wellbeing.checkins){if(dateSet.has(item.date))checkinByDay.set(item.date,item);}
+ for(const item of data.wellbeing.journal){if(dateSet.has(item.date))journalByDay.add(item.date);}
+ const foodDates=[...foodByDay.keys()],waterDates=[...waterByDay.keys()];
+ const summed=foodDates.reduce((m,date)=>{const v=sumMacros(foodByDay.get(date));for(const k of MACRO_KEYS)m[k]+=v[k];return m;},Object.fromEntries(MACRO_KEYS.map(k=>[k,0])));
+ const avg=(sum,len,unit='',dec=0)=>len?fmtNumber(sum/len,dec)+(unit?' '+unit:''):'—';
+ const metric=(title,value,description)=>`<div class="ocean-stat-metric"><small>${esc(title)}</small><strong>${esc(value)}</strong><span>${esc(description)}</span></div>`;
+ const values=days=>dates.map(date=>days.has(date)?Number(days.get(date))||0:null);
+ const graph=(title,series,unit)=>{
+  const max=Math.max(1,...series.filter(x=>x!==null));
+  return `<div class="ocean-stat-chart"><h3>${esc(title)}</h3><div class="ocean-stat-bars" role="img" aria-label="${esc(title)} for the last ${count} days; missing days are shown as gaps.">${dates.map((date,i)=>{const v=series[i],valid=v!==null;return `<div class="ocean-stat-column" title="${esc(prettyDate(date))}: ${valid?fmtNumber(v,1)+' '+unit:'No entry'}"><div class="ocean-stat-bar-slot">${valid?`<div class="ocean-stat-bar" style="height:${Math.max(v?3:2,Math.min(100,v/max*100))}%"></div>`:'<div class="ocean-stat-unlogged"></div>'}</div><small>${count===7||i%5===0||i===count-1?esc(date.slice(8)):''}</small></div>`;}).join('')}</div><p class="tiny">Blank columns mean no entry, not zero.</p></div>`;
+ };
+ const calories=dates.map(d=>foodByDay.has(d)?sumMacros(foodByDay.get(d)).calories:null);
+ const water=values(waterByDay),moodCounts=Object.fromEntries(WB_MOODS.map(x=>[x[0],0]));
+ const measured=[...checkinByDay.values()];for(const c of measured)if(c.mood in moodCounts)moodCounts[c.mood]++;
+ const moodCount=Object.values(moodCounts).reduce((a,b)=>a+b,0),sleep=measured.map(c=>c.sleepHours).filter(x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0&&Number(x)<=24).map(Number);
+ const energies={low:0,medium:0,high:0};for(const c of measured)if(c.energy in energies)energies[c.energy]++;
+ const recordedDays=new Set([...checkinByDay.keys(),...journalByDay]);
+ const periodControls=`<div class="ocean-stat-period" role="group" aria-label="Statistics time range"><button type="button" data-stat-days="7" aria-pressed="${count===7}" class="${count===7?'selected':''}">7 days</button><button type="button" data-stat-days="30" aria-pressed="${count===30}" class="${count===30?'selected':''}">30 days</button></div>`;
+ const linked=(dest,text)=>`<a href="#${dest}" class="ocean-subtle-link">${text} ›</a>`;
+ const moodLabels=WB_MOODS.map(([key,emoji,label])=>({key,emoji,label,value:moodCounts[key]}));
+ const moodBars=moodCount?`<div class="ocean-stat-moods">${moodLabels.map(m=>`<div class="ocean-stat-mood-row"><span>${m.emoji} ${m.label}</span><div class="progress-track"><span style="width:${m.value/moodCount*100}%"></span></div><b>${m.value}</b></div>`).join('')}</div>`:'<p class="tiny">No mood ratings in this period. You can journal without selecting a mood.</p>';
+ const sessions=data.fitness.sessions.filter(x=>dateSet.has(x.date)),strength=sessions.filter(x=>x.type==='strength'),spinning=sessions.filter(x=>x.type==='spinning');
+ const activities=data.wellbeing.activities.filter(x=>dateSet.has(x.date)),calm=data.wellbeing.calmSessions.filter(x=>dateSet.has(x.date));
+ return `${headline('YOUR RECORDS · ON THIS DEVICE','Statistics','Gentle, factual summaries of what you have chosen to record. No streaks or scores.')}
+ <div class="ocean-stats-toolbar"><p class="tiny">${prettyDate(dates[0])} – ${prettyDate(dates[dates.length-1])}</p>${periodControls}</div>
+ <nav class="ocean-stats-jump" aria-label="Statistics sections"><button type="button" data-stat-jump="nutrition">Nutrition</button><button type="button" data-stat-jump="mood">Check-ins</button><button type="button" data-stat-jump="water">Water</button><button type="button" data-stat-jump="activities">Movement</button></nav>
+ <section class="card ocean-stats-panel" id="ocean-stats-nutrition"><div class="flex-between"><div><h2>Nutrition</h2><p class="tiny">Averages only use days with food entries.</p></div>${linked('logs','Food log')}</div>
+ <div class="ocean-stat-metric-grid">${metric('Days recorded',String(foodDates.length),`of ${count} days`)}${metric('Average calories',avg(summed.calories,foodDates.length,'kcal'),'Per logged day')}${metric('Average protein',avg(summed.protein,foodDates.length,'g',1),'Per logged day')}${metric('Average fibre',avg(summed.fiber,foodDates.length,'g',1),'Per logged day')}</div>
+ ${foodDates.length?`${graph('Calories by day',calories,'kcal')}<details class="ocean-stats-more"><summary>More nutrition averages</summary><div class="ocean-stat-metric-grid">${metric('Carbs',avg(summed.carbs,foodDates.length,'g',1),'Per logged day')}${metric('Fat',avg(summed.fat,foodDates.length,'g',1),'Per logged day')}</div></details>`:'<p class="ocean-stat-empty">Nothing logged here yet. Food entries will appear automatically when you use Food log.</p>'}</section>
+ <section class="card ocean-stats-panel" id="ocean-stats-mood"><div class="flex-between"><div><h2>Daily check-ins & journal</h2><p class="tiny">Your feelings are information, not a performance measure.</p></div>${linked('mood','Check-in')}</div>
+ <div class="ocean-stat-metric-grid">${metric('Days with entries',String(recordedDays.size),`of ${count} days`)}${metric('Mood ratings',String(moodCount),'Only when chosen')}${metric('Journal days',String(journalByDay.size),'Saved journal entries')}${metric('Average sleep',avg(sleep.reduce((a,b)=>a+b,0),sleep.length,'h',1),`${sleep.length} recorded night${sleep.length===1?'':'s'}`)}</div>
+ ${moodBars}<details class="ocean-stats-more"><summary>Energy and stress details</summary><p class="tiny">Energy is shown only for saved check-ins, and stress only when you selected a level.</p><div class="ocean-stat-metric-grid">${metric('Gentle energy',String(energies.low),'Check-ins')}${metric('Some energy',String(energies.medium),'Check-ins')}${metric('High energy',String(energies.high),'Check-ins')}${metric('Stress ratings',String(measured.filter(x=>x.stress).length),'Optional entries')}</div></details></section>
+ <section class="card ocean-stats-panel" id="ocean-stats-water"><div class="flex-between"><div><h2>Water</h2><p class="tiny">Unrecorded days are left blank.</p></div><a href="#dashboard" class="ocean-subtle-link">Water tracker ›</a></div>
+ <div class="ocean-stat-metric-grid">${metric('Days recorded',String(waterDates.length),`of ${count} days`)}${metric('Average when logged',avg(waterDates.reduce((a,d)=>a+waterByDay.get(d),0),waterDates.length,'ml'),'On recorded days')}${metric('Today',fmtNumber(waterToday())+' ml','Recorded so far')}${metric('Daily goal',fmtNumber(dailyTarget('water')||2000)+' ml','Current goal')}</div>
+ ${waterDates.length?graph('Water by day',water,'ml'):'<p class="ocean-stat-empty">Your water history will appear once you use the Dashboard tracker.</p>'}</section>
+ <section class="card ocean-stats-panel" id="ocean-stats-activities"><div class="flex-between"><div><h2>Movement & calming activities</h2><p class="tiny">An optional overview, not a target to meet.</p></div>${linked('activities','Activities')}</div><div class="ocean-stat-metric-grid">${metric('Strength',String(strength.length),'Sessions')}${metric('Spinning',String(spinning.length),'Sessions')}${metric('Activities',String(activities.length),'Logged hobbies & movement')}${metric('Calm Waters',String(calm.length),'Sessions saved by choice')}</div></section>
+ <p class="tiny ocean-stat-privacy">These statistics stay in this browser. They are derived from existing records and included only through their original data in Full Backup. Missing records do not mean you missed anything.</p>`;
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-stat-days]');if(!el)return;e.preventDefault();filter.statDays=Number(el.dataset.statDays)===30?30:7;render();});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-stat-jump]');if(!el)return;e.preventDefault();const key=el.dataset.statJump;if(!['nutrition','mood','water','activities'].includes(key))return;document.getElementById('ocean-stats-'+key)?.scrollIntoView({behavior:data.ocean.ui?.reduceMotion?'instant':'smooth',block:'start'});});
+
+function render(){let html='';switch(route){case'home':html=oceanTodayView();break;case'dashboard':html=oceanDashboardView();break;case'stats':html=oceanStatsView();break;case'plan':html=oceanHubView('plan');break;case'you':html=oceanHubView('you');break;case'foodhub':html=oceanHubView('foodhub');break;case'day':html=dashboard();break;case'todo':html=todoView();break;case'budget':html=budgetView();break;case'events':html=eventsView();break;case'meals':html=mealsView();break;case'shopping':html=shoppingView();break;case'notes':html=notesView();break;case'pantry':html=pantryView();break;case'planner':html=plannerView();break;case'search':html=searchView();break;case'nutrition':html=nutritionView();break;case'logs':html=logsView();break;case'settings':html=settingsView();break;case'more':html=moreView();break;case'focus':html=oceanFocusView();break;case'inbox':case'capture':html=oceanInboxView();break;case'study':html=oceanStudyView();break;case'fitness':html=fitnessView();break;case'activities':html=wellbeingActivitiesView();break;case'calm':html=wellbeingCalmView();break;case'mood':html=wellbeingMoodView();break;case'journal':html=wellbeingJournalView();break;case'thailand':html=oceanThailandView();break;case'glance':html=oceanGlanceView();break;case'calendar':html=oceanCalendarView();break;case'divebreak':html=diveTriviaView();break;}const parent=oceanParentRoute(route);const back=parent?`<nav class="ocean-section-back" aria-label="Return to main area"><a href="#${parent[0]}">← Back to ${parent[1]}</a></nav>`:'';APP.innerHTML=back+html;document.title=(route==='home'?'Today':route==='capture'?'Brain Dump':route[0].toUpperCase()+route.slice(1))+' · Everything Ocean';}
 function downloadJSON(name,obj){
  const encoded=JSON.stringify(obj,null,2),reopened=JSON.parse(encoded);
  if(obj.format==='everything-all'||obj.format==='everything-data'||obj.format==='everything-accounts'){
