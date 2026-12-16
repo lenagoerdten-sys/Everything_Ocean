@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#063c52">
-  <meta name="description" content="Everything Ocean: a calming local-first daily planner for focus, low-energy days and personal wellbeing.">
+  <meta name="description" content="Everything Ocean: a calming, uncluttered local-first daily planner for focus, low-energy days and personal wellbeing.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=6.2.0-calm">
+  <link rel="stylesheet" href="./styles.css?v=6.5.0-smooth-sailing">
   <title>Everything Ocean — your life, your way</title>
 </head>
 <body>
@@ -20,11 +20,12 @@
       <nav id="main-nav" aria-label="Everything sections">
         <a href="#home" data-route="home"><span class="nav-icon">⌂</span> Today</a>
         <a href="#plan" data-route="plan"><span class="nav-icon">✓</span> Plan</a>
+        <a href="#capture" data-route="capture"><span class="nav-icon">✎</span> Brain Dump</a>
         <a href="#you" data-route="you"><span class="nav-icon">♡</span> You</a>
         <a href="#foodhub" data-route="foodhub"><span class="nav-icon">◉</span> Food & home</a>
         <a href="#more" data-route="more"><span class="nav-icon">☷</span> More</a>
         <details class="ocean-nav-details"><summary>Open a specific tool</summary>
-          <a href="#capture" data-route="capture">Capture</a><a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#journal" data-route="journal">Daily journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
+          <a href="#capture" data-route="capture">Brain Dump</a><a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#mood" data-route="mood">Check-in & journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
         </details>
       </nav>
       <div class="sidebar-bottom"><a href="#settings" data-route="settings"><span class="nav-icon">⚙</span> Data & settings</a><p>Private data stays on this device until you export it.</p></div>
@@ -35,40 +36,33 @@
       <footer class="page-footer">Made for your phone & laptop · Everything runs in your browser</footer>
     </div>
     <nav class="bottom-nav ocean-five-nav" aria-label="Mobile navigation">
-      <a href="#home" data-route="home"><b>⌂</b><span>Today</span></a>
-      <a href="#plan" data-route="plan"><b>✓</b><span>Plan</span></a>
-      <a href="#you" data-route="you"><b>♡</b><span>You</span></a>
-      <a href="#foodhub" data-route="foodhub"><b>◉</b><span>Food</span></a>
-      <a href="#more" data-route="more"><b>☷</b><span>More</span></a>
+      <a href="#home" data-route="home" aria-label="Today home"><b aria-hidden="true">⌂</b><span>Today</span></a>
+      <a href="#plan" data-route="plan"><b aria-hidden="true">✓</b><span>Plan</span></a>
+      <a href="#capture" data-route="capture" class="ocean-capture-tab"><b aria-hidden="true">＋</b><span>Brain Dump</span></a>
+      <a href="#you" data-route="you"><b aria-hidden="true">♡</b><span>You</span></a>
+      <a href="#more" data-route="more"><b aria-hidden="true">☷</b><span>More</span></a>
     </nav>
   </div>
-  <div id="quick-add-wrap" class="quick-add-wrap"><div id="quick-add-menu" class="quick-add-menu" role="group" aria-label="Quick add actions" hidden>
-    <button type="button" data-ocean-action="quick-inbox">✧ &nbsp; Capture anything · type or speak</button>
-    <button type="button" data-action="nav-todo">✓ &nbsp; Open To Do</button>
-    <button type="button" data-action="nav-journal">📖 &nbsp; Daily journal</button>
-    <button type="button" data-wellbeing-action="checkin">☀ &nbsp; Mood check-in</button>
-    <button type="button" data-action="quick-shopping-food">▤ &nbsp; Groceries</button>
-    <details class="ocean-more-quick"><summary>More quick actions</summary>
-    <button type="button" data-wellbeing-action="suggest">✨ &nbsp; Activity suggestion</button><button type="button" data-fitness-action="log-spinning">🚲 &nbsp; Log spinning</button><button type="button" data-fitness-action="start">🏋 &nbsp; Start workout</button><button type="button" data-action="new-log">◴ &nbsp; Food log</button><button type="button" data-action="new-note">✎ &nbsp; New note</button><button type="button" data-action="new-extra">▤ &nbsp; Other shopping item</button><button type="button" data-action="new-pantry">▣ &nbsp; Pantry</button><button type="button" data-action="water-250">＋ &nbsp; Add 250 ml water</button>
-    </details></div><button id="quick-add-button" type="button" class="quick-add-button" aria-label="Quick Add" aria-expanded="false" aria-controls="quick-add-menu" data-action="toggle-quick-add">＋ <span>Quick add</span></button></div>
+  
   <dialog id="edit-dialog"><form id="edit-form" method="dialog"><div id="dialog-content"></div></form></dialog>
   <dialog id="ocean-speech-dialog" aria-labelledby="ocean-speech-dialog-heading" aria-describedby="ocean-speech-dialog-description">
     <div class="ocean-speech-modal">
-      <h2 id="ocean-speech-dialog-heading">Voice dictation</h2>
-      <p id="ocean-speech-dialog-context" class="tiny">Capture your words.</p>
-      <p id="ocean-speech-dialog-description"><strong>Browser speech can process your voice online.</strong> This is how your original app recognized speech. It may send microphone audio to your browser's speech provider. Everything itself does not upload your saved journal, tasks or backups, and it does not store recordings.</p>
+      <h2 id="ocean-speech-dialog-heading">Use voice dictation?</h2>
+      <p id="ocean-speech-dialog-context" class="tiny">Dictate, then edit the text before saving.</p>
+      <p id="ocean-speech-dialog-description">Your browser's speech recognition may send <strong>spoken audio to its transcription provider</strong>. Everything Ocean doesn't store audio or upload your journal or tasks. If you agree, the microphone can start with one tap next time on this device. You can revoke this choice.</p>
       <div class="ocean-speech-choice">
-        <button type="button" class="btn" id="ocean-start-browser">🎙 Use browser speech (may use internet)</button>
-        <div class="ocean-speech-local"><button type="button" class="btn secondary" id="ocean-start-local">Check on-device option</button><button type="button" class="btn light" id="ocean-install-local" hidden>Download offline language pack</button></div>
-        <p class="tiny" role="status" aria-live="polite" id="ocean-local-status"></p>
-        <form method="dialog"><button class="btn light" type="submit">Cancel — keep typing</button></form>
+        <button type="button" class="btn" id="ocean-start-browser">Allow browser dictation</button>
+        <button type="button" class="btn light" id="ocean-cancel-speech">Cancel and type instead</button>
       </div>
-      <p class="tiny">You choose each time you speak. No transcription is saved until you save the task or thought.</p>
+      <details class="ocean-voice-details"><summary>Prefer on-device speech?</summary><p class="tiny">Only available in some browsers and languages.</p>
+        <div class="ocean-speech-local"><button type="button" class="btn secondary" id="ocean-start-local">Check on-device option</button><button type="button" class="btn light" id="ocean-install-local" hidden>Download offline language pack</button></div>
+        <p class="tiny" id="ocean-local-status" role="status" aria-live="polite"></p>
+      </details>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input id="json-import" type="file" hidden>
-  <script src="./app.js?v=6.2.0-calm" defer></script>
+  <script src="./app.js?v=6.5.0-smooth-sailing" defer></script>
 </body>
 </html>

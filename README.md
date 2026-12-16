@@ -1,45 +1,35 @@
-# Everything Ocean v6.2 — Adaptive Calm
+# Everything Ocean v6.5 — Smooth Sailing
 
-A calmer, capacity-aware update to the existing Everything Ocean app. **This is an update of v6.1, not a replacement.** All original pages, data sections, pufferfish app icon, trainer workout plan, spinning, Study Hub, Budget, Thailand goal, Food & home, notes, Google Calendar links and legacy backup format are retained.
+A calmer, more predictable version of Everything Ocean. This ZIP contains the complete static GitHub Pages app and preserves all existing tools (Fitness & spinning, Study Hub, Budget, Food, Pantry, Shopping, Thailand planning, Brain Dump, Calm Waters, daily check-in and journal, etc.). No personal records are included in this ZIP.
 
-## What's new
+## What's different
 
-- **Today: Focus / Gentle / Rest.** Three optional modes change what the main page shows, not task deadlines or stored records. Focus puts one next step first. Gentle offers manageable, non-punitive micro-ideas. Rest hides task counts and most productivity cards, prioritizing comfort.
-- **One Capture.** Open **Plan → Capture anything**, the Quick Add menu, or Today. Type or dictate and choose Brain Dump, To Do, Shopping, Notes, Daily journal or Study Hub. Tasks captured here start undated so there are no surprise deadlines; edit them in To Do to add a date. Existing To Do-specific voice capture still offers date review.
-- **Calm Waters preferences.** Mark exercises helpful or “not for me”, hide skipped exercises, and show them again if you change your mind. No breathwork is mandatory.
-- **Gentle numbers.** Mood/journal trends, overdue warnings and Home statistics can be shown or hidden separately. Reduce motion or choose quieter colours from **Today → Make this space yours** or **More → Data & settings**. Choices are stored locally and included in Full Backup.
-- **Task initiation.** Dive In now offers an optional two-minute ease-in timer as well as the original 5- and 25-minute choices.
-- **Optional body-rhythms context.** Check-ins can include optional free-text context about sensory load, transitions, stress or other rhythms. Nothing is required or inferred.
-- **Encrypted Full Backup.** Data & settings → **Encrypted backup** uses PBKDF2-SHA256 (310,000 iterations, random salt) and AES-256-GCM (random nonce) entirely in the browser. The encrypted JSON can be restored with its password using the same file picker and normal review-and-confirm restore flow. Keep the password safely; it cannot be recovered. The standard Full Backup remains available as a plain JSON export.
-- **Ocean styling.** A visible calm ocean backdrop, smiling realistic pufferfish, readable navigation and responsive phone/laptop layouts.
+1. **Minimal Today:** a smaller pufferfish/ocean header, Focus / Gentle / Rest mode, a single next action and a daily journal shortcut. The remaining customizable cards are under **Explore your day**; advanced show/hide and card order controls stay under **Customize your Today screen**. No extra floating Brain Dump launcher.
+2. **One speech-and-typing editor:** To Do now opens Brain Dump with “To Do” selected. The same text area accepts keyboard typing or browser speech transcription. You can edit the text, set an optional due date and save. Newly added undated tasks are visible immediately under All tasks. Existing detailed task editing remains available.
+3. **One check-in:** mood and a blank journal field appear first. **Add details** expands energy, stress, sleep, check-in notes and reflection prompts. **Change date** is separate. Journal drafts are saved locally; all values are included in Full Backup.
+4. **Clear navigation:** five fixed mobile tabs (Today, Plan, Brain Dump, You, More). Related pages display a consistent **Back to Plan / You / Food & home / More** link. The browser's address and per-tab last page help resume interrupted navigation. A Brain Dump draft is preserved within the tab while you move between pages; it is cleared when saved.
+5. **Ocean enjoyment without overload:** subtle pufferfish / wave design and gentle completion feedback. “Reduce motion” and “Extra-quiet colours” remain available in Today customization. System reduced-motion settings are respected.
 
-## How to update GitHub Pages
+The underlying saved data model and localStorage key remain unchanged, so Full Backups from earlier versions remain compatible. Older journal/check-in fields are preserved. No automatic syncing or cloud storage was added.
 
-1. **Export a Full Backup from your currently running app BEFORE replacing anything.** Keep a copy outside the browser. Check the file actually downloaded and is not empty.
-2. Download and unzip `Everything_Ocean_v6.2_GitHub_Update.zip`.
-3. Upload the extracted **contents** (not the ZIP itself) to the root of the existing GitHub Pages repository and commit them. Preserve the current repository, GitHub Pages URL and branch.
-4. Reload the GitHub Pages site, and if an older interface persists, close/reopen the installed web app or refresh again to allow the service worker to update. Do not erase browser data.
-5. Verify your To Do, Journal, Fitness, Budget and new preferences. Test a small Full Backup and an optional restore only after saving another safety copy.
+## Install to GitHub Pages
 
-The app uses the **same localStorage key** `everything-private-browser-v1`. It doesn't automatically erase or reset existing data. Older backups missing the v6.2 UI or comfort preferences preserve preferences already on the device; restoring a normal backup otherwise **replaces** records rather than merging them. Separate devices **do not** synchronize.
+1. In your existing running app, export a **Full Backup**, preferably **Encrypted Full Backup** if it contains sensitive records.
+2. Download and extract **Everything_Ocean_v6.5_GitHub_Update.zip**.
+3. Replace the files **at the root of your existing GitHub Pages repository** with the extracted contents. Upload the extracted files, **not the ZIP file itself**.
+4. Commit the changes. Let GitHub Pages deploy. Refresh your existing Pages URL; if the installed app still shows v6.4, close/reopen or refresh again after the service worker updates.
+5. Check Today, To Do → Write or record, Brain Dump, Daily check-in and journal, Fitness and Settings. Do not discard a backup until the new version works on your own devices.
+
+For a separate test that doesn't touch your live app, open **Everything_Ocean_v6.5_Interactive_Preview.html**. Browser `file://` or sandbox previews may not support microphone recognition. Test speech on your HTTPS GitHub Pages site.
 
 ## Privacy and limitations
 
-- No account, cloud sync or automatic personal-data uploads were added.
-- **Unencrypted device storage:** Although saved records stay in local browser storage by default, they are **not encrypted at rest** (apart from individually protected notes). Someone with access to your unlocked browser profile may read Journal, Mood, Comfort Toolkit and other records. Display preferences are not a security lock.
-- **Backup protection:** Only the optional Encrypted Full Backup file is password-protected. The ordinary Full Backup/quick export produces **unencrypted JSON**. Protect those files appropriately.
-- **Voice capture:** v6.1's working `SpeechRecognition` / `webkitSpeechRecognition` fallback is preserved. The browser speech route may send audio to the browser's transcription provider; the app asks for your permission each time. On-device transcription requires browser support and is not guaranteed on all Android phones. The phone keyboard microphone is a separate service with its own settings.
-- Optional product barcode lookup and some external service links may send requests when explicitly used. Calendar appointments remain in Google Calendar and are **not included** in the backup. Study Reader PDF file bytes are also not included in the backup.
-- The app's self-care features are general wellness support, not a replacement for professional care or trauma therapy. No mandatory mood tracking, streaks, pressure or diagnosis labels are introduced.
-- The ZIP is a local-first static website. Serve it using HTTPS (GitHub Pages), particularly for Web Crypto and microphone access.
+- Journals, mood, tasks and other records are saved locally in browser storage. No account or cloud synchronization is added. Browser storage is not a substitute for external backup.
+- **Browser speech recognition may send audio to your browser's transcription provider.** It requires explicit consent. Typing does not require microphone processing. Everything Ocean doesn't store audio.
+- Full Backup exports stored application records and preferences, but not separately opened study PDF files or Google Calendar records. Ordinary JSON backup files are not encrypted. Encrypted Full Backup protects the exported file, **not records stored in the browser**.
+- A successful backup preparation request doesn't prove your device saved the file to Downloads; check that the file exists.
+- Browser simulations tested at 360, 390, 416 and 1400 CSS px. The real Fold outer-screen microphone, keyboard, app installation and 14-inch laptop rendering still need checking on the respective devices.
 
-## Tests completed (simulation only)
+## App files
 
-- JavaScript syntax and ZIP file contents validated.
-- Browser simulations at 360 px, 390 px, 416 px and 1400 px cover/desktop widths; 18 app pages inspected for runtime errors and horizontal overflow.
-- Mode switching, task and journal capture, Study routing, Calm Waters ratings and local preference persistence.
-- Full Backup export includes new data; simulated legacy Full Backup restore preserves existing new preferences.
-- PBKDF2/AES-GCM encrypted backup round-trip for tasks, journal and account test records; wrong-password and modified-file rejection.
-- **Not tested on your actual Galaxy Z Fold8**; browser speech with a physical microphone and encrypted file restore should be confirmed on your phone after deploying over HTTPS.
-
-Keep your v6.1 ZIP and a separate personal backup until you are happy with the new version.
+Static site with `index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest` and images. Do not rename the app storage key `everything-private-browser-v1` when updating an existing site.
