@@ -1074,3 +1074,7 @@ body.ocean-theme { --teal:#087d90; --ink:#15394b; --muted:#557987; --line:#d2e9e
  .ocean-dashboard-trackers-body{padding:12px}
  .ocean-dashboard-trackers>summary{align-items:flex-start;flex-direction:column;gap:2px}
 }
+
+/* v6.8: water tracker leads the dashboard; no duplicate shortcut tiles. */
+.ocean-dashboard-header + .compact-water-card{margin:0 0 16px}
+@media(max-width:650px){.ocean-dashboard-header + .compact-water-card{margin-bottom:12px}}

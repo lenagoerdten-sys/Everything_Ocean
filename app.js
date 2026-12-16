@@ -1,4 +1,4 @@
-/* Everything Ocean v6.7: direct-access navigation, merged Today/You and an optional detailed dashboard. Local-first. */
+/* Everything Ocean v6.8: water-first Dashboard, no duplicate shortcut tiles or Ocean Buddies there. Local-first. */
 (() => {
 'use strict';
 const STORE_KEY='everything-private-browser-v1';
@@ -116,7 +116,7 @@ function newestNote(){
   .sort((a,b)=>b.stamp-a.stamp||b.index-a.index)[0]?.note||null;
 }
 function oceanCritterStrip(){return `<section class="reef-buddies card"><div class="reef-buddies-head"><div><h2>Ocean buddies</h2><p class="tiny">A little calm, colour and playful company for your day.</p></div><span class="tag accent">Just for fun</span></div><div class="reef-buddy-grid"><div class="reef-buddy"><img src="./manta.svg" alt="Cute manta ray illustration"><strong>Manta</strong><small>Calm glide</small></div><div class="reef-buddy"><img src="./whale-shark.svg" alt="Cute whale shark illustration"><strong>Whale shark</strong><small>Gentle giant</small></div><div class="reef-buddy"><img src="./pufferfish.svg" alt="Cute pufferfish illustration"><strong>Pufferfish</strong><small>Pause & breathe</small></div><div class="reef-buddy"><img src="./boxfish.svg" alt="Cute boxfish illustration"><strong>Boxfish</strong><small>Tiny joy</small></div></div></section>`;}
-function compactWaterCard(){const goal=Math.max(1,dailyTarget('water')||2000),current=waterToday(),pct=Math.max(0,Math.min(100,current/goal*100));return `<section class="card compact-water-card"><div class="compact-water-head"><div><h2>Water tracker</h2><p class="tiny">Quick hydration without taking over your home screen.</p></div><span class="tag accent">${fmtNumber(current)} / ${fmtNumber(goal)} ml</span></div><div class="compact-water-body"><div class="compact-water-meter"><div class="compact-water-value">${fmtNumber(current)} <small>ml</small></div><div class="progress-track compact-water-track"><span style="width:${pct}%"></span></div></div><div class="compact-water-actions">${btn('+250','water-250','small')}${btn('+500','water-500','small secondary')}${btn('−250','water-minus','small light')}</div></div></section>`;}
+function compactWaterCard(){const goal=Math.max(1,dailyTarget('water')||2000),current=waterToday(),pct=Math.max(0,Math.min(100,current/goal*100));return `<section class="card compact-water-card"><div class="compact-water-head"><div><h2>Water tracker</h2><p class="tiny">Log your water here whenever you want.</p></div><span class="tag accent">${fmtNumber(current)} / ${fmtNumber(goal)} ml</span></div><div class="compact-water-body"><div class="compact-water-meter"><div class="compact-water-value">${fmtNumber(current)} <small>ml</small></div><div class="progress-track compact-water-track"><span style="width:${pct}%"></span></div></div><div class="compact-water-actions">${btn('+250','water-250','small')}${btn('+500','water-500','small secondary')}${btn('−250','water-minus','small light')}</div></div></section>`;}
 
 function dashboard(withHeading=true){
  const outstanding=data.todo.filter(t=>!t.completed),upcoming=data.events.filter(e=>safeDate(e.date)&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
@@ -125,10 +125,9 @@ function dashboard(withHeading=true){
  const latestNoteHtml=latestNote?`<button type="button" class="home-recent-note" data-action="open-home-note" data-id="${esc(latestNote.id)}" aria-label="Open note ${esc(latestNote.title)}"><span class="note-home-color" style="background:${NOTE_COLORS[latestNote.color]||NOTE_COLORS.none}"></span><span class="home-recent-note-content"><strong>${esc(latestNote.title||'Untitled note')}</strong><small>${latestNote.updatedAt?'Edited '+new Date(latestNote.updatedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Latest saved note'}${latestNote.secure?' · Password protected':''}</small></span><span aria-hidden="true" class="note-chevron">›</span></button>`:'<p class="muted">No notes yet. Add a text note or checklist.</p>';
  return `${withHeading?`<div class="home-title"><div><p class="eyebrow">YOUR DAY · ${prettyDate(today())}</p><h1 class="hero-title">Dashboard</h1><p class="tiny">Your detailed records, in one place.</p></div>${btn('⚙ Daily targets','edit-targets','secondary')}</div>`:''}
  ${!hasData?'<p class="tiny ocean-dashboard-empty">Your information will appear here as you use the app. No setup is required.</p>':''}
- ${oceanCritterStrip()}
  <div class="grid four stats" aria-label="Your overview"><a class="card stat stat-link" href="#todo"><div class="label">Tasks due or overdue</div><div class="number">${dueCount()}</div><div class="foot">${outstanding.length} open total</div></a><a class="card stat stat-link" href="#budget"><div class="label">Available per day</div><div class="number money-number">${fmtMoney(allowance.perDay)}</div><div class="foot">After ${fmtMoney(allowance.reserved)} in unpaid bills · until ${prettyDate(allowance.target)}</div></a><a class="card stat stat-link" href="#meals"><div class="label">Recipes</div><div class="number">${data.recipes.length}</div><div class="foot">${data.selectedMeals.length} added to shopping</div></a><a class="card stat stat-link" href="#events"><div class="label">Upcoming events</div><div class="number">${upcoming.length}</div><div class="foot">${upcoming.length?prettyDate(upcoming[0].date):'None planned'}</div></a></div>
  <section class="card home-tasks"><div class="flex-between"><h2>Next tasks</h2><a href="#todo" class="tiny">All tasks →</a></div>${outstanding.length?outstanding.slice().sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||(a.due||'9999').localeCompare(b.due||'9999')).slice(0,4).map(t=>`<div class="shop-line"><span><b>${esc(t.text)}</b><div class="tiny">${prettyDate(t.due)}</div></span>${dueChip(t)}</div>`).join(''):'<p class="muted">No pending tasks.</p>'}</section>
- ${oceanHomeExtras()}${compactWaterCard()}<section class="card home-latest-note"><div class="flex-between"><h2>Most recently edited note</h2><a href="#notes" class="tiny">All notes →</a></div>${latestNoteHtml}</section><section class="card home-macros-card"><div class="flex-between"><h2>Today's macros</h2><a class="tiny" href="#logs">Food log →</a></div><p class="tiny compact-card-intro">Moved lower down so your action priorities stay at the top.</p>${goalProgress('Calories',daily.calories,'calories','kcal')}<div class="home-macro-details">${goalProgress('Protein',daily.protein,'protein')}${goalProgress('Carbs',daily.carbs,'carbs')}${goalProgress('Fat',daily.fat,'fat')}${goalProgress('Fibre',daily.fiber,'fiber')}</div></section>${trendSummary()}`;
+ ${oceanHomeExtras()}<section class="card home-latest-note"><div class="flex-between"><h2>Most recently edited note</h2><a href="#notes" class="tiny">All notes →</a></div>${latestNoteHtml}</section><section class="card home-macros-card"><div class="flex-between"><h2>Today's macros</h2><a class="tiny" href="#logs">Food log →</a></div><p class="tiny compact-card-intro">Moved lower down so your action priorities stay at the top.</p>${goalProgress('Calories',daily.calories,'calories','kcal')}<div class="home-macro-details">${goalProgress('Protein',daily.protein,'protein')}${goalProgress('Carbs',daily.carbs,'carbs')}${goalProgress('Fat',daily.fat,'fat')}${goalProgress('Fibre',daily.fiber,'fiber')}</div></section>${trendSummary()}`;
 }
 function taskForm(task){
  const t=task||{};
@@ -1328,7 +1327,6 @@ document.addEventListener('change',e=>{const checkbox=e.target.closest('[data-ad
 // v6.7: the detailed dashboard is the only hub for wellbeing and all secondary sections.
 // Today remains a small, optional daily landing page; no parallel You page is needed.
 function oceanDashboardView(){
- const checkin=!!(data.wellbeing.checkins.find(x=>x.date===today())||data.wellbeing.journal.find(x=>x.date===today()));
  const hasRecords=!!(data.todo.length||data.notes.length||data.shoppingFoods.length||data.fitness.sessions.length||data.wellbeing.checkins.length||data.wellbeing.journal.length||data.budget.monthly.length||data.foodLogs.length||data.events.length);
  const groups=[
   ['Wellbeing & movement',[
@@ -1345,12 +1343,7 @@ function oceanDashboardView(){
   ]]
  ];
  return `<header class="ocean-dashboard-header"><div><p class="eyebrow">ALL YOUR TOOLS · ONE PLACE</p><h1 class="hero-title">Dashboard</h1><p class="tiny">Open what you need, or see your numbers below.</p></div><img src="./icon-192.png" alt="" width="58" height="58"></header>
- <nav class="ocean-dashboard-quick" aria-label="Everyday shortcuts">
-   <a href="#todo">✓ <b>To Do</b><small>${data.todo.filter(t=>!t.completed).length} open</small></a>
-   <a href="#notes">✎ <b>Notes</b><small>${data.notes.length} saved</small></a>
-   <a href="#shopping">▤ <b>Shopping</b><small>${data.shoppingFoods.length+data.extras.filter(x=>x.selected).length} items</small></a>
-   <a href="#mood">📖 <b>Check-in</b><small>${checkin?'Saved today':'Optional today'}</small></a>
- </nav>
+ ${compactWaterCard()}
  <div class="ocean-dashboard-groups">${groups.map(([label,links])=>`<section class="ocean-dashboard-group"><h2>${label}</h2><div class="ocean-dashboard-links">${links.map(([dest,icon,text])=>`<a href="#${dest}"><span aria-hidden="true">${icon}</span><span>${text}</span><b aria-hidden="true">›</b></a>`).join('')}</div></section>`).join('')}</div>
  <details class="ocean-dashboard-trackers" ${hasRecords?'open':''}><summary>Detailed stats & trackers <small>${hasRecords?'Your current information':'Open when you want the numbers'}</small></summary><div class="ocean-dashboard-trackers-body">${dashboard(false)}</div></details>`;
 }
