@@ -1,0 +1,24 @@
+{
+  "name": "Everything Ocean — your private life organizer",
+  "short_name": "Everything Ocean",
+  "description": "Life, fitness, studies, activities and calm in one local-first ocean-themed app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#063c52",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
