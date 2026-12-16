@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=5.9.0-private">
+  <link rel="stylesheet" href="./styles.css?v=6.0.0-private">
   <title>Everything Ocean — your life, your way</title>
 </head>
 <body>
@@ -17,16 +17,15 @@
     <aside class="sidebar" aria-label="Primary navigation">
       <a href="#home" class="brand" aria-label="Everything home"><span class="brand-mark brand-mark-logo"><img src="./icon-192.png" alt=""></span><span><strong>everything</strong><small>find your current</small></span></a>
       <div class="nav-label">YOUR SPACE</div>
-      <nav id="main-nav">
-        <a href="#home" data-route="home"><span class="nav-icon">⌂</span> Overview</a><a href="#focus" data-route="focus"><span class="nav-icon">◉</span> Dive In</a><a href="#inbox" data-route="inbox"><span class="nav-icon">✧</span> Brain dump</a><a href="#study" data-route="study"><span class="nav-icon">▣</span> Study Hub</a><a href="#fitness" data-route="fitness"><span class="nav-icon">🏋</span> Fitness</a><a href="#activities" data-route="activities"><span class="nav-icon">✨</span> Activities</a><a href="#calm" data-route="calm"><span class="nav-icon">🌊</span> Calm Waters</a><a href="#mood" data-route="mood"><span class="nav-icon">☀</span> Mood & sleep</a><a href="#journal" data-route="journal"><span class="nav-icon">📖</span> Daily journal</a><a href="#calendar" data-route="calendar"><span class="nav-icon">▦</span> Calendar</a><a href="#divebreak" data-route="divebreak"><span class="nav-icon">🐠</span> Dive Break</a><a href="#thailand" data-route="thailand"><span class="nav-icon">☼</span> Thailand goal</a><a href="#glance" data-route="glance"><span class="nav-icon">◈</span> Daily overview</a>
-        <a href="#todo" data-route="todo"><span class="nav-icon">✓</span> To Do</a>
-        <a href="#budget" data-route="budget"><span class="nav-icon">◈</span> Budget</a>
-        <a href="#events" data-route="events"><span class="nav-icon">▦</span> Events</a>
-        <a href="#meals" data-route="meals"><span class="nav-icon">◉</span> Meals</a>
-        <a href="#shopping" data-route="shopping"><span class="nav-icon">▤</span> Shopping</a>
-        <a href="#nutrition" data-route="nutrition"><span class="nav-icon">♡</span> Nutrition</a>
-        <a href="#logs" data-route="logs"><span class="nav-icon">◴</span> Food log</a>
-        <a href="#notes" data-route="notes"><span class="nav-icon">✎</span> Notes</a><a href="#pantry" data-route="pantry"><span class="nav-icon">▣</span> Pantry</a><a href="#planner" data-route="planner"><span class="nav-icon">▦</span> Weekly planner</a><a href="#search" data-route="search"><span class="nav-icon">⌕</span> Search</a>
+      <nav id="main-nav" aria-label="Everything sections">
+        <a href="#home" data-route="home"><span class="nav-icon">⌂</span> Today</a>
+        <a href="#plan" data-route="plan"><span class="nav-icon">✓</span> Plan</a>
+        <a href="#you" data-route="you"><span class="nav-icon">♡</span> You</a>
+        <a href="#foodhub" data-route="foodhub"><span class="nav-icon">◉</span> Food & home</a>
+        <a href="#more" data-route="more"><span class="nav-icon">☷</span> More</a>
+        <details class="ocean-nav-details"><summary>Open a specific tool</summary>
+          <a href="#todo" data-route="todo">To Do</a><a href="#study" data-route="study">Study Hub</a><a href="#fitness" data-route="fitness">Fitness</a><a href="#journal" data-route="journal">Daily journal</a><a href="#calm" data-route="calm">Calm Waters</a><a href="#shopping" data-route="shopping">Shopping</a><a href="#budget" data-route="budget">Budget</a><a href="#thailand" data-route="thailand">Thailand goal</a>
+        </details>
       </nav>
       <div class="sidebar-bottom"><a href="#settings" data-route="settings"><span class="nav-icon">⚙</span> Data & settings</a><p>Private data stays on this device until you export it.</p></div>
     </aside>
@@ -35,22 +34,26 @@
       <main id="app" tabindex="-1" aria-live="polite"><div class="loading">Opening your space…</div></main>
       <footer class="page-footer">Made for your phone & laptop · Everything runs in your browser</footer>
     </div>
-    <nav class="bottom-nav" aria-label="Mobile navigation"><a href="#home" data-route="home"><b>⌂</b><span>Home</span></a><a href="#todo" data-route="todo"><b>✓</b><span>To Do</span></a><a href="#study" data-route="study"><b>▣</b><span>Study</span></a><a href="#logs" data-route="logs"><b>◴</b><span>Food</span></a><a href="#shopping" data-route="shopping"><b>▤</b><span>Shop</span></a><a href="#notes" data-route="notes"><b>✎</b><span>Notes</span></a><a href="#more" data-route="more"><b>☷</b><span>More</span></a></nav>
+    <nav class="bottom-nav ocean-five-nav" aria-label="Mobile navigation">
+      <a href="#home" data-route="home"><b>⌂</b><span>Today</span></a>
+      <a href="#plan" data-route="plan"><b>✓</b><span>Plan</span></a>
+      <a href="#you" data-route="you"><b>♡</b><span>You</span></a>
+      <a href="#foodhub" data-route="foodhub"><b>◉</b><span>Food</span></a>
+      <a href="#more" data-route="more"><b>☷</b><span>More</span></a>
+    </nav>
   </div>
   <div id="quick-add-wrap" class="quick-add-wrap"><div id="quick-add-menu" class="quick-add-menu" role="group" aria-label="Quick add actions" hidden>
-    <button type="button" data-action="nav-journal">📖 &nbsp; Daily journal</button><button type="button" data-wellbeing-action="checkin">☀ &nbsp; Mood check-in</button><button type="button" data-wellbeing-action="suggest">✨ &nbsp; Activity idea</button><button type="button" data-fitness-action="log-spinning">🚲 &nbsp; Log spinning</button><button type="button" data-fitness-action="start">🏋 &nbsp; Start workout</button><button type="button" data-action="new-log">◴ &nbsp; Log food</button>
-    <button type="button" data-action="nav-todo">🎙 &nbsp; Dictate a task</button><button type="button" data-action="new-task">✓ &nbsp; Add a task</button>
-    <button type="button" data-action="quick-shopping-food">▤ &nbsp; Add Groceries</button>
-    <button type="button" data-action="new-extra">▤ &nbsp; Add other item</button>
-    <button type="button" data-ocean-action="quick-inbox">✧ &nbsp; Brain dump</button><button type="button" data-action="new-note">✎ &nbsp; Add note</button>
-    <button type="button" data-action="new-pantry">▣ &nbsp; Add food stock</button>
-    <button type="button" data-action="open-barcode">▥ &nbsp; Scan barcode</button>
-    <button type="button" data-action="water-250">＋ &nbsp; Add 250 ml water</button>
-    <button type="button" data-action="water-500">＋ &nbsp; Add 500 ml water</button>
-  </div><button id="quick-add-button" type="button" class="quick-add-button" aria-label="Quick Add" aria-expanded="false" aria-controls="quick-add-menu" data-action="toggle-quick-add">＋ <span>Quick add</span></button></div>
+    <button type="button" data-action="nav-todo">✓ &nbsp; Add a task or dictate</button>
+    <button type="button" data-ocean-action="quick-inbox">✧ &nbsp; Brain dump</button>
+    <button type="button" data-action="nav-journal">📖 &nbsp; Daily journal</button>
+    <button type="button" data-wellbeing-action="checkin">☀ &nbsp; Mood check-in</button>
+    <button type="button" data-action="quick-shopping-food">▤ &nbsp; Groceries</button>
+    <details class="ocean-more-quick"><summary>More quick actions</summary>
+    <button type="button" data-wellbeing-action="suggest">✨ &nbsp; Activity suggestion</button><button type="button" data-fitness-action="log-spinning">🚲 &nbsp; Log spinning</button><button type="button" data-fitness-action="start">🏋 &nbsp; Start workout</button><button type="button" data-action="new-log">◴ &nbsp; Food log</button><button type="button" data-action="new-note">✎ &nbsp; New note</button><button type="button" data-action="new-extra">▤ &nbsp; Other shopping item</button><button type="button" data-action="new-pantry">▣ &nbsp; Pantry</button><button type="button" data-action="water-250">＋ &nbsp; Add 250 ml water</button>
+    </details></div><button id="quick-add-button" type="button" class="quick-add-button" aria-label="Quick Add" aria-expanded="false" aria-controls="quick-add-menu" data-action="toggle-quick-add">＋ <span>Quick add</span></button></div>
   <dialog id="edit-dialog"><form id="edit-form" method="dialog"><div id="dialog-content"></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <input id="json-import" type="file" hidden>
-  <script src="./app.js?v=5.9.0-private" defer></script>
+  <script src="./app.js?v=6.0.0-private" defer></script>
 </body>
 </html>
