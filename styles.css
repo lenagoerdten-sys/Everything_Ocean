@@ -1141,3 +1141,12 @@ body.ocean-theme { --teal:#087d90; --ink:#15394b; --muted:#557987; --line:#d2e9e
 @media(max-width:820px){.ocean-stat-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.ocean-dashboard-priorities{gap:9px}.ocean-dashboard-priority{padding:13px 11px}.ocean-priority-caption{font-size:12px}.ocean-priority-value{font-size:25px}.ocean-priority-money{font-size:18px}.ocean-priority-foot{font-size:10px}.ocean-dashboard-macros{padding:14px}.ocean-dashboard-macro-grid{grid-template-columns:1fr;gap:11px}.ocean-dashboard-tool-heading{align-items:flex-start}.ocean-dashboard-tool-heading .btn{padding:8px 10px;font-size:11px}.ocean-stats-panel{padding:14px}.ocean-stat-metric{padding:11px 9px}.ocean-stat-metric strong{font-size:19px}.ocean-stat-mood-row{grid-template-columns:88px minmax(0,1fr) 20px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.ocean-dashboard-priority{transition:none}}
+
+/* v6.10: The Today overview is always visible; only settings are collapsible. */
+.ocean-more-overview-always{overflow:visible}
+.ocean-overview-heading{padding:14px 17px 8px}
+.ocean-overview-heading h2{font-size:17px;line-height:1.25;color:#245a6a;margin:0 0 4px;font-weight:800}
+.ocean-overview-heading p{font-size:12px;color:#69878c;margin:0}
+.ocean-editor-help{font-size:11px;font-weight:400;color:#527c84;display:block;line-height:1.3}
+.ocean-card-editor .ocean-editor-card-row button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:500px){.ocean-overview-heading{padding:12px 14px 7px}}
